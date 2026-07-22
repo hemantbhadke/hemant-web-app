@@ -18,7 +18,7 @@ phases:
     commands:
       - echo Pushing image to ECR...
       - docker push $REPOSITORY_URI:latest
-      - docker push $REPOSITORY_URI:$IMAGE_TAB
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
       - echo Writing imagedefinitions.json...
       - printf '[{"name":"web-container", "imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
 
