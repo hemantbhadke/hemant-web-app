@@ -1,6 +1,6 @@
 version: 0.2
 
-phase:
+phases:
   pre_build:
     commands:
       - echo Logging in to Amazon ECR...
@@ -11,14 +11,14 @@ phase:
   build:
     commands:
       - echo Pushing image to ECR..
-      - docker built -t $REPOSITORY_URI:latest .
+      - docker build -t $REPOSITORY_URI:latest .
       - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
 
   post_build:
     commands:
       - echo Pushing image to ECR...
       - docker push $REPOSITORY_URI:latest
-      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - docker push $REPOSITORY_URI:$IMAGE_TAB
       - echo Writing imagedefinitions.json...
       - printf '[{"name":"web-container", "imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
 
